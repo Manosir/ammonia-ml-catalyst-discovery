@@ -119,7 +119,7 @@ run_all script and saved final model; moving legacy code; README note; a real re
 
 ## 11. Pure-metal leave-one-pure-bulk-out, N*
 
-![Pure-metal leave-one-metal-out N*](../docs/figures/pure_metal_lomo_N.png)
+![Pure-metal leave-one-pure-bulk-out N*](../docs/figures/pure_metal_lomo_N.png)
 
 Per-row predictions from `results/m3/pure_metal_oof.csv`; script `scripts/generate_h4_figure.py`. For each pure metal: the most-stable-site label (minimum over clean N rows with labels in [-4, +5] eV) against the minimum predicted energy over the same metal's rows. Alloys containing the metal remain in training.
 
