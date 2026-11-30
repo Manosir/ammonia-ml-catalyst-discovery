@@ -1,0 +1,268 @@
+58,387 rows | 52,557 clean | 4,419 chemical systems | full 64 features, light 55
+
+==== 1. CHEMICAL-SYSTEM GROUPED CV (train on clean rows; test on all rows of held-out chemical systems) ====
+  repeat 1/3, fold 1/5 (5s)
+  repeat 1/3, fold 2/5 (10s)
+  repeat 1/3, fold 3/5 (15s)
+  repeat 1/3, fold 4/5 (20s)
+  repeat 1/3, fold 5/5 (26s)
+  repeat 2/3, fold 1/5 (32s)
+  repeat 2/3, fold 2/5 (37s)
+  repeat 2/3, fold 3/5 (42s)
+  repeat 2/3, fold 4/5 (46s)
+  repeat 2/3, fold 5/5 (53s)
+  repeat 3/3, fold 1/5 (58s)
+  repeat 3/3, fold 2/5 (63s)
+  repeat 3/3, fold 3/5 (67s)
+  repeat 3/3, fold 4/5 (72s)
+  repeat 3/3, fold 5/5 (76s)
+
+Clean rows by adsorbate | 52,557 rows, 4,332 chemical systems (95% CI: 1000 bootstrap resamples of whole chemical systems)
+             rows   floor             full MAE [CI]            light MAE [CI]              full-floor [CI]              light-full [CI]
+  ALL       52557   0.877      0.540 [0.528, 0.553]      0.547 [0.534, 0.560]      -0.337 [-0.355, -0.320]      +0.007 [+0.005, +0.009]
+  N         11561   1.388      0.696 [0.677, 0.718]      0.707 [0.687, 0.730]      -0.692 [-0.733, -0.653]      +0.011 [+0.006, +0.017]
+  N2         4595   0.799      0.630 [0.607, 0.654]      0.644 [0.622, 0.670]      -0.169 [-0.188, -0.149]      +0.015 [+0.009, +0.021]
+  NH        10101   1.111      0.594 [0.578, 0.613]      0.602 [0.585, 0.621]      -0.516 [-0.543, -0.490]      +0.008 [+0.004, +0.011]
+  NH2        8226   0.783      0.533 [0.515, 0.551]      0.540 [0.520, 0.559]      -0.251 [-0.269, -0.234]      +0.007 [+0.003, +0.011]
+  NH3        5725   0.388      0.349 [0.335, 0.365]      0.352 [0.337, 0.368]      -0.039 [-0.048, -0.031]      +0.003 [-0.000, +0.006]
+  H         12349   0.526      0.409 [0.395, 0.426]      0.411 [0.397, 0.427]      -0.116 [-0.128, -0.105]      +0.001 [-0.001, +0.004]
+
+Clean class-0 rows by adsorbate | 26,346 rows, 1,593 chemical systems (95% CI: 1000 bootstrap resamples of whole chemical systems)
+             rows   floor             full MAE [CI]            light MAE [CI]              full-floor [CI]              light-full [CI]
+  ALL       26346   0.809      0.422 [0.410, 0.435]      0.428 [0.416, 0.442]      -0.387 [-0.417, -0.361]      +0.007 [+0.004, +0.009]
+  N          5767   1.404      0.593 [0.568, 0.623]      0.602 [0.577, 0.633]      -0.811 [-0.878, -0.746]      +0.009 [+0.003, +0.017]
+  N2         2620   0.770      0.538 [0.514, 0.560]      0.559 [0.534, 0.583]      -0.232 [-0.255, -0.210]      +0.022 [+0.013, +0.029]
+  NH         4947   1.041      0.470 [0.452, 0.488]      0.478 [0.461, 0.497]      -0.572 [-0.617, -0.531]      +0.009 [+0.004, +0.013]
+  NH2        4002   0.665      0.397 [0.381, 0.412]      0.403 [0.388, 0.418]      -0.268 [-0.297, -0.242]      +0.006 [+0.003, +0.010]
+  NH3        2903   0.297      0.249 [0.237, 0.262]      0.247 [0.236, 0.259]      -0.048 [-0.060, -0.036]      -0.002 [-0.005, +0.001]
+  H          6107   0.413      0.270 [0.258, 0.283]      0.270 [0.258, 0.283]      -0.143 [-0.162, -0.125]      +0.000 [-0.003, +0.004]
+
+Clean rows by OC20 class | 52,557 rows, 4,332 chemical systems (95% CI: 1000 bootstrap resamples of whole chemical systems)
+             rows   floor             full MAE [CI]            light MAE [CI]              full-floor [CI]              light-full [CI]
+  ALL       52557   0.877      0.540 [0.527, 0.554]      0.547 [0.533, 0.562]      -0.337 [-0.353, -0.320]      +0.007 [+0.005, +0.009]
+  class 0   26346   0.809      0.422 [0.410, 0.435]      0.428 [0.416, 0.442]      -0.387 [-0.416, -0.358]      +0.007 [+0.004, +0.009]
+  class 1   12029   0.850      0.531 [0.514, 0.549]      0.535 [0.517, 0.554]      -0.319 [-0.350, -0.289]      +0.004 [+0.001, +0.007]
+  class 2   13368   1.019      0.751 [0.727, 0.776]      0.762 [0.737, 0.789]      -0.268 [-0.293, -0.242]      +0.011 [+0.006, +0.015]
+  class 3     814   1.145      1.037 [0.950, 1.125]      1.039 [0.946, 1.132]      -0.108 [-0.186, -0.039]      +0.002 [-0.021, +0.025]
+
+All rows by anomaly code (trained on clean rows only; point estimates, no resampling)
+  none             n= 52557  floor 0.877  full 0.540  light 0.547
+  dissociated      n=  1429  floor 1.290  full 1.067  light 1.089
+  desorbed         n=  2419  floor 0.600  full 0.445  light 0.443
+  surface changed  n=  1982  floor 1.308  full 1.146  light 1.148
+  N2  none             n= 4595  floor 0.799  full 0.630  light 0.644
+  N2  dissociated      n=   33  floor 3.829  full 3.399  light 3.424
+  N2  desorbed         n= 1428  floor 0.620  full 0.447  light 0.440
+  N2  surface changed  n=  155  floor 1.207  full 1.304  light 1.276
+  NH3 none             n= 5725  floor 0.388  full 0.349  light 0.352
+  NH3 dissociated      n=  926  floor 1.144  full 0.993  light 1.019
+  NH3 desorbed         n=  983  floor 0.563  full 0.436  light 0.442
+  NH3 surface changed  n=  310  floor 0.905  full 0.877  light 0.876
+
+Spearman between out-of-fold predictions (full contract) and the DFT labels, within adsorbate
+  clean rows: N 0.861 [0.850, 0.871]  N2 0.617 [0.589, 0.638]  NH 0.839 [0.828, 0.849]  NH2 0.731 [0.713, 0.744]  NH3 0.493 [0.463, 0.516]  H 0.608 [0.589, 0.628]
+  clean class-0 rows: N 0.890 [0.875, 0.901]  N2 0.680 [0.653, 0.702]  NH 0.875 [0.862, 0.886]  NH2 0.774 [0.743, 0.800]  NH3 0.556 [0.515, 0.597]  H 0.730 [0.702, 0.757]
+
+==== 2. OFFICIAL OC20 SPLIT ====
+train: 40,043 clean rows with split == 'train' (NH2 never appears here); val_is shares about 95% of its bulks with train, val_oos_bulk shares none
+
+val_is: clean rows by adsorbate | 2,095 rows, 1,100 chemical systems (95% CI: 1000 bootstrap resamples of whole chemical systems)
+             rows   floor             full MAE [CI]            light MAE [CI]              full-floor [CI]              light-full [CI]
+  ALL        2095   0.917      0.551 [0.519, 0.582]      0.556 [0.523, 0.588]      -0.365 [-0.401, -0.327]      +0.005 [-0.005, +0.014]
+  N           552   1.408      0.717 [0.650, 0.786]      0.714 [0.645, 0.781]      -0.691 [-0.779, -0.598]      -0.004 [-0.027, +0.020]
+  N2          231   0.798      0.606 [0.528, 0.685]      0.625 [0.547, 0.702]      -0.191 [-0.268, -0.119]      +0.018 [-0.017, +0.052]
+  NH          457   1.176      0.638 [0.572, 0.711]      0.646 [0.578, 0.725]      -0.538 [-0.622, -0.452]      +0.008 [-0.014, +0.032]
+  NH3         275   0.402      0.355 [0.303, 0.421]      0.353 [0.301, 0.417]      -0.048 [-0.078, -0.017]      -0.002 [-0.015, +0.011]
+  H           580   0.537      0.397 [0.356, 0.442]      0.405 [0.362, 0.452]      -0.140 [-0.171, -0.109]      +0.008 [-0.005, +0.023]
+
+val_is: clean class-0 rows by adsorbate | 1,040 rows, 477 chemical systems (95% CI: 1000 bootstrap resamples of whole chemical systems)
+             rows   floor             full MAE [CI]            light MAE [CI]              full-floor [CI]              light-full [CI]
+  ALL        1040   0.821      0.427 [0.394, 0.460]      0.426 [0.394, 0.458]      -0.394 [-0.448, -0.343]      -0.001 [-0.014, +0.011]
+  N           270   1.383      0.632 [0.552, 0.727]      0.624 [0.533, 0.721]      -0.751 [-0.883, -0.626]      -0.009 [-0.044, +0.025]
+  N2          125   0.790      0.505 [0.429, 0.599]      0.534 [0.451, 0.623]      -0.286 [-0.372, -0.182]      +0.029 [-0.020, +0.079]
+  NH          219   1.036      0.481 [0.419, 0.550]      0.473 [0.418, 0.537]      -0.554 [-0.685, -0.435]      -0.008 [-0.036, +0.015]
+  NH3         133   0.300      0.263 [0.224, 0.306]      0.259 [0.219, 0.301]      -0.037 [-0.078, +0.005]      -0.004 [-0.020, +0.011]
+  H           293   0.392      0.240 [0.219, 0.262]      0.238 [0.217, 0.260]      -0.153 [-0.194, -0.114]      -0.001 [-0.011, +0.008]
+
+val_oos_bulk: clean rows by adsorbate | 2,193 rows, 378 chemical systems (95% CI: 1000 bootstrap resamples of whole chemical systems)
+             rows   floor             full MAE [CI]            light MAE [CI]              full-floor [CI]              light-full [CI]
+  ALL        2193   0.883      0.529 [0.485, 0.586]      0.536 [0.490, 0.594]      -0.354 [-0.408, -0.299]      +0.007 [-0.002, +0.017]
+  N           578   1.370      0.712 [0.624, 0.833]      0.714 [0.615, 0.845]      -0.658 [-0.769, -0.543]      +0.001 [-0.022, +0.026]
+  N2          244   0.794      0.612 [0.534, 0.702]      0.628 [0.555, 0.709]      -0.182 [-0.286, -0.094]      +0.016 [-0.015, +0.048]
+  NH          475   1.140      0.583 [0.521, 0.668]      0.595 [0.534, 0.675]      -0.557 [-0.647, -0.464]      +0.013 [-0.008, +0.033]
+  NH3         280   0.365      0.318 [0.280, 0.360]      0.324 [0.285, 0.369]      -0.047 [-0.072, -0.022]      +0.006 [-0.012, +0.023]
+  H           616   0.498      0.378 [0.338, 0.426]      0.383 [0.340, 0.433]      -0.120 [-0.151, -0.090]      +0.005 [-0.007, +0.016]
+
+val_oos_bulk: clean class-0 rows by adsorbate | 1,181 rows, 152 chemical systems (95% CI: 1000 bootstrap resamples of whole chemical systems)
+             rows   floor             full MAE [CI]            light MAE [CI]              full-floor [CI]              light-full [CI]
+  ALL        1181   0.850      0.426 [0.385, 0.475]      0.429 [0.388, 0.477]      -0.424 [-0.497, -0.348]      +0.003 [-0.010, +0.016]
+  N           316   1.354      0.590 [0.511, 0.683]      0.573 [0.481, 0.668]      -0.764 [-0.926, -0.595]      -0.017 [-0.047, +0.009]
+  N2          154   0.777      0.549 [0.465, 0.632]      0.583 [0.500, 0.661]      -0.228 [-0.328, -0.136]      +0.035 [-0.005, +0.076]
+  NH          256   1.131      0.471 [0.400, 0.553]      0.485 [0.413, 0.564]      -0.659 [-0.784, -0.523]      +0.014 [-0.008, +0.035]
+  NH3         133   0.291      0.242 [0.207, 0.277]      0.248 [0.212, 0.285]      -0.048 [-0.074, -0.023]      +0.006 [-0.007, +0.018]
+  H           322   0.399      0.245 [0.216, 0.278]      0.243 [0.216, 0.275]      -0.154 [-0.201, -0.113]      -0.001 [-0.012, +0.010]
+
+==== 3. TRUE LEAVE-ELEMENT-OUT (every bulk containing the element is removed from training) ====
+54 elements: Al, S, Ti, Si, Zr, Ga, Hf, Pd, Se, Ca, Ni, Ge, P, Y, Sn, As, Te, In, Rh, Sc, Pt, Zn, Sr, Cu, Nb, V, Co, Sb, Fe, Ta, Ru, Mo, N, Au, Ir, Na, Mn, Ag, Cr, K, Pb, Cd, Bi, W, Hg, Tc, Os, Tl, Cl, H, Rb, Cs, Re, C
+  Al: 4608 test rows (6s)
+  S: 4354 test rows (11s)
+  Ti: 4352 test rows (15s)
+  Si: 3756 test rows (20s)
+  Zr: 3582 test rows (25s)
+  Ga: 3498 test rows (30s)
+  Hf: 3337 test rows (34s)
+  Pd: 3326 test rows (39s)
+  Se: 3321 test rows (44s)
+  Ca: 3225 test rows (48s)
+  Ni: 3186 test rows (53s)
+  Ge: 3029 test rows (57s)
+  P: 2975 test rows (62s)
+  Y: 2843 test rows (67s)
+  Sn: 2770 test rows (71s)
+  As: 2694 test rows (76s)
+  Te: 2656 test rows (81s)
+  In: 2637 test rows (86s)
+  Rh: 2598 test rows (91s)
+  Sc: 2565 test rows (96s)
+  Pt: 2533 test rows (101s)
+  Zn: 2381 test rows (105s)
+  Sr: 2379 test rows (110s)
+  Cu: 2291 test rows (114s)
+  Nb: 2274 test rows (119s)
+  V: 2252 test rows (123s)
+  Co: 2249 test rows (128s)
+  Sb: 2234 test rows (132s)
+  Fe: 2111 test rows (137s)
+  Ta: 2058 test rows (141s)
+  Ru: 2045 test rows (146s)
+  Mo: 1987 test rows (151s)
+  N: 1921 test rows (156s)
+  Au: 1908 test rows (161s)
+  Ir: 1800 test rows (165s)
+  Na: 1732 test rows (170s)
+  Mn: 1707 test rows (174s)
+  Ag: 1610 test rows (179s)
+  Cr: 1602 test rows (184s)
+  K: 1551 test rows (189s)
+  Pb: 1531 test rows (193s)
+  Cd: 1398 test rows (198s)
+  Bi: 1268 test rows (203s)
+  W: 1109 test rows (207s)
+  Hg: 1094 test rows (212s)
+  Tc: 965 test rows (217s)
+  Os: 947 test rows (222s)
+  Tl: 935 test rows (228s)
+  Cl: 929 test rows (232s)
+  H: 901 test rows (237s)
+  Rb: 857 test rows (243s)
+  Cs: 789 test rows (248s)
+  Re: 695 test rows (256s)
+  C: 487 test rows (261s)
+
+per element (MAE in eV; _c0 = class 0 only; rho_N_full = Spearman within N* rows, full contract):
+element  rows  rows_class0  floor  floor_c0  full  full_c0  light  light_c0  rho_N_full
+     Al  4608         3809  0.729     0.673 0.534    0.486  0.541     0.495       0.730
+      S  4354            0  1.094       NaN 0.808      NaN  0.814       NaN       0.532
+     Ti  4352         2539  0.941     0.832 0.578    0.463  0.587     0.469       0.744
+     Si  3756            0  0.848       NaN 0.529      NaN  0.534       NaN       0.705
+     Zr  3582         2236  0.961     0.902 0.534    0.465  0.544     0.473       0.734
+     Ga  3498         2795  0.748     0.690 0.482    0.430  0.487     0.435       0.857
+     Hf  3337         2097  1.024     0.929 0.577    0.504  0.589     0.513       0.747
+     Pd  3326         2446  0.861     0.900 0.469    0.453  0.471     0.460       0.794
+     Se  3321            0  1.125       NaN 0.741      NaN  0.759       NaN       0.578
+     Ca  3225         1881  0.687     0.612 0.547    0.454  0.557     0.459       0.691
+     Ni  3186         1880  0.640     0.600 0.460    0.405  0.469     0.419       0.794
+     Ge  3029            0  0.750       NaN 0.520      NaN  0.520       NaN       0.827
+      P  2975            0  0.821       NaN 0.641      NaN  0.645       NaN       0.603
+      Y  2843         1956  0.782     0.735 0.507    0.445  0.516     0.456       0.714
+     Sn  2770         1964  0.910     0.879 0.502    0.480  0.514     0.493       0.850
+     As  2694            0  0.828       NaN 0.613      NaN  0.610       NaN       0.689
+     Te  2656            0  1.281       NaN 0.646      NaN  0.646       NaN       0.636
+     In  2637         1891  0.871     0.804 0.479    0.394  0.481     0.393       0.858
+     Rh  2598         1583  0.623     0.627 0.433    0.384  0.437     0.389       0.798
+     Sc  2565         1688  0.882     0.843 0.540    0.493  0.556     0.515       0.727
+     Pt  2533         1762  0.740     0.738 0.468    0.442  0.466     0.439       0.787
+     Zn  2381         1676  0.835     0.712 0.545    0.399  0.555     0.409       0.842
+     Sr  2379         1242  0.680     0.613 0.721    0.714  0.760     0.756       0.400
+     Cu  2291         1366  0.807     0.769 0.475    0.410  0.493     0.432       0.879
+     Nb  2274          990  0.806     0.654 0.528    0.364  0.534     0.373       0.798
+      V  2252         1205  0.883     0.766 0.545    0.413  0.560     0.423       0.721
+     Co  2249         1141  0.702     0.643 0.477    0.389  0.481     0.397       0.751
+     Sb  2234            0  0.916       NaN 0.545      NaN  0.558       NaN       0.762
+     Fe  2111          888  0.748     0.715 0.529    0.411  0.534     0.418       0.759
+     Ta  2058         1029  0.940     0.791 0.585    0.425  0.593     0.435       0.728
+     Ru  2045         1261  0.591     0.563 0.424    0.362  0.428     0.372       0.769
+     Mo  1987          843  0.859     0.669 0.607    0.392  0.631     0.399       0.762
+      N  1921            0  1.112       NaN 0.972      NaN  0.950       NaN       0.349
+     Au  1908         1677  1.072     1.084 0.496    0.489  0.499     0.493       0.818
+     Ir  1800         1214  0.626     0.602 0.456    0.431  0.459     0.434       0.822
+     Na  1732          887  0.929     1.003 0.977    1.106  0.974     1.114       0.423
+     Mn  1707          756  0.859     0.817 0.674    0.602  0.680     0.606       0.675
+     Ag  1610         1071  1.058     1.069 0.533    0.450  0.536     0.457       0.754
+     Cr  1602          610  0.823     0.741 0.580    0.409  0.587     0.425       0.794
+      K  1551          505  1.014     1.159 0.547    0.297  0.549     0.297       0.633
+     Pb  1531          962  1.134     1.073 0.529    0.452  0.533     0.443       0.755
+     Cd  1398         1003  0.994     0.971 0.506    0.405  0.496     0.397       0.838
+     Bi  1268          867  1.119     1.174 0.488    0.471  0.496     0.481       0.636
+      W  1109          447  0.894     0.667 0.700    0.499  0.745     0.528       0.691
+     Hg  1094          950  1.277     1.293 0.582    0.558  0.563     0.534       0.848
+     Tc   965          777  0.635     0.584 0.431    0.373  0.444     0.388       0.792
+     Os   947          633  0.631     0.568 0.462    0.390  0.469     0.401       0.709
+     Tl   935          576  1.095     1.140 0.603    0.514  0.617     0.538       0.655
+     Cl   929            0  2.228       NaN 1.488      NaN  1.462       NaN       0.312
+      H   901            0  1.352       NaN 0.999      NaN  0.966       NaN       0.477
+     Rb   857          341  1.084     1.134 0.581    0.370  0.562     0.353       0.742
+     Cs   789          271  0.975     1.024 0.572    0.310  0.569     0.313       0.644
+     Re   695          545  0.721     0.630 0.461    0.383  0.458     0.386       0.706
+      C   487            0  1.305       NaN 0.850      NaN  0.882       NaN       0.291
+
+mean over 54 elements (95% CI: bootstrap over ELEMENTS; the test sets overlap, so rows are not resampled)
+  all rows  floor 0.923 | full 0.594 [0.552, 0.647] | light 0.599 [0.557, 0.651] | full-floor -0.329 [-0.375, -0.284] | light-full +0.005 [+0.002, +0.009]
+  class 0   floor 0.819 | full 0.454 [0.421, 0.498] | light 0.462 [0.431, 0.508] | full-floor -0.364 [-0.428, -0.303] | light-full +0.008 [+0.004, +0.011]
+  row-weighted full MAE 0.577 vs floor 0.888
+
+==== 4. LEAVE-ADSORBATE-OUT: NH2 unseen (train: clean, split == 'train', no NH2 and no H; adsorbate described by nN and nH) ====
+training adsorbates: ['N', 'N2', 'NH', 'NH3']
+constant baseline = mean of the NH and NH3 training means = -0.896 eV
+
+  val_oos_ads | all classes | 3806 rows, 1567 chemical systems
+    MAE full 0.783 [0.756, 0.812] | light 0.785 [0.757, 0.814] | constant 0.835
+    full - constant -0.052 [-0.089, -0.016] | light - full +0.003 [-0.006, +0.009]
+    Spearman full 0.734 [0.712, 0.754] | light 0.728 [0.706, 0.749] | slope of truth on prediction (full) 0.659 [0.630, 0.686]
+
+  val_oos_ads | class 0 | 1934 rows, 667 chemical systems
+    MAE full 0.642 [0.608, 0.674] | light 0.644 [0.609, 0.677] | constant 0.712
+    full - constant -0.070 [-0.117, -0.014] | light - full +0.002 [-0.006, +0.011]
+    Spearman full 0.765 [0.735, 0.790] | light 0.763 [0.732, 0.787] | slope of truth on prediction (full) 0.614 [0.581, 0.645]
+
+  val_oos_ads_bulk | all classes | 4420 rows, 471 chemical systems
+    MAE full 0.736 [0.700, 0.772] | light 0.745 [0.706, 0.783] | constant 0.804
+    full - constant -0.068 [-0.111, -0.025] | light - full +0.008 [+0.000, +0.017]
+    Spearman full 0.696 [0.667, 0.722] | light 0.689 [0.659, 0.716] | slope of truth on prediction (full) 0.665 [0.634, 0.694]
+
+  val_oos_ads_bulk | class 0 | 2068 rows, 186 chemical systems
+    MAE full 0.609 [0.557, 0.660] | light 0.621 [0.566, 0.677] | constant 0.688
+    full - constant -0.079 [-0.150, -0.009] | light - full +0.012 [+0.000, +0.025]
+    Spearman full 0.755 [0.703, 0.792] | light 0.754 [0.704, 0.791] | slope of truth on prediction (full) 0.609 [0.575, 0.646]
+
+==== 5. ANOMALY CLASSIFIER (all rows, chemical-system folds; metrics WITHIN each adsorbate, never pooled) ====
+
+  desorbed
+    N2  positives  1428 of  6211 (base rate 0.230) | AUC 0.909 [0.900, 0.916] | AP 0.734 | precision at 80% recall 0.609
+    NH3 positives   983 of  7944 (base rate 0.124) | AUC 0.855 [0.842, 0.868] | AP 0.454 | precision at 80% recall 0.310
+
+  dissociated
+    N2  positives    33 of  6211 (base rate 0.005) | AUC 0.742 [0.645, 0.825] | AP 0.020 | precision at 80% recall 0.011  (few positives)
+    NH  positives    47 of 10438 (base rate 0.005) | AUC 0.921 [0.886, 0.949] | AP 0.193 | precision at 80% recall 0.025  (few positives)
+    NH2 positives   423 of  8842 (base rate 0.048) | AUC 0.909 [0.899, 0.920] | AP 0.374 | precision at 80% recall 0.220
+    NH3 positives   926 of  7944 (base rate 0.117) | AUC 0.906 [0.897, 0.917] | AP 0.564 | precision at 80% recall 0.398
+
+  surface changed
+    N   positives   562 of 12123 (base rate 0.046) | AUC 0.843 [0.825, 0.858] | AP 0.198 | precision at 80% recall 0.136
+    N2  positives   155 of  6211 (base rate 0.025) | AUC 0.883 [0.859, 0.906] | AP 0.177 | precision at 80% recall 0.106
+    NH  positives   290 of 10438 (base rate 0.028) | AUC 0.880 [0.863, 0.895] | AP 0.187 | precision at 80% recall 0.109
+    NH2 positives   188 of  8842 (base rate 0.021) | AUC 0.895 [0.875, 0.912] | AP 0.157 | precision at 80% recall 0.087
+    NH3 positives   310 of  7944 (base rate 0.039) | AUC 0.887 [0.870, 0.904] | AP 0.281 | precision at 80% recall 0.148
+    H   positives   477 of 12829 (base rate 0.037) | AUC 0.883 [0.865, 0.896] | AP 0.247 | precision at 80% recall 0.147
+
+wrote results/v03/eval_six.json | done in 404s
