@@ -69,6 +69,8 @@ def _adsorbate_indices(atoms: Any, metadata: Any) -> list[int]:
         return [n_indices[-1]]
     if metadata.adsorbate_formula == "N2":
         return n_indices[-metadata.n_adsorbate_N :]
+    if metadata.adsorbate_formula == "H":
+        return n_indices[-1:]  # last H atom
     h_indices = np.flatnonzero(symbols == "H").tolist()
     return n_indices[-1:] + h_indices[-metadata.n_adsorbate_H :]
 

@@ -39,7 +39,7 @@ def _contract_frame(n: int = 6) -> pd.DataFrame:
 
 
 def test_versioned_contract_is_frozen() -> None:
-    assert S.SCHEMA_VERSION.startswith("screening-v3-")
+    assert S.SCHEMA_VERSION.startswith("screening-v4-")
     assert len(S.SCREENING_FEATURES) == 64 and len(set(S.SCREENING_FEATURES)) == 64
     assert len(S.PLACEMENT_SENSITIVE_FEATURES) == 9
     assert set(S.PLACEMENT_SENSITIVE_FEATURES) <= set(S.SITE_DEPENDENT_FEATURES) <= set(S.SCREENING_FEATURES)

@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 EXPECTED_MAPPING_MD5 = "6b5d485019861f6e7efca38338375b61"
-ADSORBATES = ("N", "N2", "NH", "NH2", "NH3")
+ADSORBATES = ("N", "N2", "NH", "NH2", "NH3", "H")
 ANOMALY_NAMES = {0: "none", 1: "dissociated", 2: "desorbed", 3: "surface_reconstructed", 4: "incorrect_CHCOH_placement"}
 
 
