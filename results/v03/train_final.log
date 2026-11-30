@@ -1,0 +1,4 @@
+saved screening_v3_full: 64 features, 52,557 training rows
+saved screening_v3_light: 55 features, 52,557 training rows
+saved screening_v3_anomaly: 3 classifiers (dissociated, desorbed, surface_changed), 58,387 training rows
+models and manifests in results/v03/models
