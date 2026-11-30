@@ -25,6 +25,7 @@ ADSORBATE_METADATA: dict[str, AdsorbateMetadata] = {
     "NH": AdsorbateMetadata("NH", "nitrogen_hydride", 1, 1, 15.015, "N", 2),
     "NH2": AdsorbateMetadata("NH2", "nitrogen_hydride", 1, 2, 16.023, "N", 3),
     "NH3": AdsorbateMetadata("NH3", "nitrogen_hydride", 1, 3, 17.031, "N", 4),
+    "H": AdsorbateMetadata("H", "hydrogen_atom", 0, 1, 1.008, "H", 1),
 }
 
 
@@ -51,6 +52,7 @@ OC20_ARCHIVES: dict[str, OC20Archive] = {
     "NH3": OC20Archive("NH3", 72, "2b355741f9300445703270e0e4b8c01c", 1.9),
     "NH": OC20Archive("NH", 74, "7979b9e7ab557d6979b33e352486f0ef", 1.4),
     "N": OC20Archive("N", 77, "bfb6e03d4a687987ff68976f0793cc46", 1.1),
+    "H": OC20Archive("H", 1, "3697f04faf04251a23da8b88a78209f7", 0.85),
 }
 
 ADSORBATE_METADATA_COLUMNS: tuple[str, ...] = (

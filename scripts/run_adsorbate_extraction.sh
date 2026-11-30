@@ -13,7 +13,7 @@ LOG_DIR="${LOG_DIR:-logs/adsorbates}"
 WORKERS="${WORKERS:-4}"
 BATCH_SIZE="${BATCH_SIZE:-100}"
 
-ADSORBATES=(N N2 NH NH2 NH3)
+ADSORBATES=(N N2 NH NH2 NH3 H)
 
 mkdir -p "$RESULT_DIR" "$LOG_DIR"
 
@@ -45,7 +45,7 @@ from pathlib import Path
 import pandas as pd
 
 result_dir = Path(os.environ["RESULT_DIR"])
-files = [result_dir / f"{name}.csv" for name in ("N", "N2", "NH", "NH2", "NH3")]
+files = [result_dir / f"{name}.csv" for name in ("N", "N2", "NH", "NH2", "NH3", "H")]
 missing = [str(path) for path in files if not path.exists()]
 if missing:
     raise SystemExit(f"Cannot consolidate; missing files: {missing}")
