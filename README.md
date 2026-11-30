@@ -20,9 +20,9 @@ Not yet done: a catalyst ranking (needs a barrier or microkinetic layer), a save
 
 ### Screening-v3 figures
 
-![Pure-metal leave-one-metal-out, N*](docs/figures/pure_metal_lomo_N.png)
+![Pure-metal leave-one-pure-bulk-out, N*](docs/figures/pure_metal_lomo_N.png)
 
-Leave-one-metal-out N* on 26 d-block pure metals: Spearman 0.956, MAE 0.595 eV (most-stable-site label vs minimum prediction). Strong binders are compressed (Fe, Co, Mo) and Rh has a sign error. Details: `reports/M1_report.md`, section 11.
+Leave-one-pure-bulk-out N* on 26 d-block pure metals: Spearman 0.956, MAE 0.595 eV (most-stable-site label vs minimum prediction). Strong binders are compressed (Fe, Co, Mo) and Rh has a sign error. Alloys containing the metal remain in training. Details: `reports/M1_report.md`, section 11.
 
 ![Interval coverage by reliability tier](docs/figures/coverage_tiers.png)
 
