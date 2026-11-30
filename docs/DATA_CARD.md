@@ -8,7 +8,7 @@
 
 ## 1. Sources
 
-| Adsorbate | Archive ID | Size as listed in OC20 docs (GiB) | Actual H archive size (bytes) | MD5 |
+| Adsorbate | Archive ID | Size as listed in OC20 docs (unit unverified) | Actual H archive size (bytes) | MD5 |
 |-----------|------------|-----------------------------------|-------------------------------|-----|
 | N₂ | 69 | 1.5 | | cc668fecf679b6edaac8fd8fb9cdd404 |
 | NH₂ | 71 | 1.6 | | c7f383b50faa6244e265c9611466cb8f |
@@ -31,7 +31,7 @@ All archives downloaded from: `https://dl.fbaipublicfiles.com/opencatalystprojec
 **Formula:** `official_adsorption_energy_eV = energy_final_eV − reference_energy`
 
 - `energy_final_eV`: Final total energy of the relaxed slab+adsorbate system (from trajectory)
-- `reference_energy`: Reference energy from the corresponding `system.txt` file in each archive; the file provides `system_id,reference_energy` pairs (format per OC20 documentation)
+- `reference_energy`: Reference energy from the corresponding `system.txt` file in each archive; the file provides `system_id,reference_energy` pairs (observed file format)
 - The label is available only when `official_adsorption_energy_available == True` (58,387 / 58,387 rows in the joined table)
 
 ---
