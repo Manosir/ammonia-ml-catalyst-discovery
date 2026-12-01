@@ -8,7 +8,7 @@ Ammonia-AI is a reproducible materials-informatics workflow for exploring transi
 
 - It is a screening surrogate for OC20 RPBE labels. It is not a catalyst ranking: no barriers, kinetics, Gibbs corrections or microkinetics.
 - Against a constant (per-adsorbate mean) it helps a lot for N* and NH* (about 50% lower error), moderately for NH2*, N2* and H* (21 to 32%), and barely for NH3* (10%).
-- Against a 3-feature periodic-position baseline it wins in grouped cross-validation for all six adsorbates. It has **not** been tested against that baseline on unseen elements, and no stronger baseline was run.
+- Against a 3-feature periodic-position baseline it wins in grouped cross-validation for all six adsorbates, and on unseen elements (54-element leave-element-out: 0.594 vs 0.819 eV; better on 53 of 54 elements). No stronger baseline was run.
 - On unseen elements it does not beat the constant for Sr and Na, and ranks N* poorly for C, Cl, N, Sr, Na and H.
 - Errors on rows where DFT dissociates the adsorbate or reconstructs the surface are about twice the clean-row error. Headline numbers are for clean rows; the all-row MAE is higher.
 - OC20 labels are non-spin-polarized, at about 0.1 ML N coverage, and Ru(0001) N* disagrees with the literature (-0.88 vs -0.29 eV). Nothing here is validated against experiment or other DFT.
@@ -32,7 +32,7 @@ Five-adsorbate pooled (N to NH3): 0.578 [0.564, 0.593] against 0.984 (about 41%)
 
 Intervals (90% split-conformal, fixed width, all held-out rows): coverage 0.886 to 0.906 for N, N2, NH, NH2 and H; **NH3 misses at 0.833**. Widths are 1.5 to 3.1 eV, so they are wide and non-adaptive.
 
-Not done: a catalyst ranking, spin treatment, a barrier/BEP layer, stronger baselines, leave-element-out comparison to the periodic-position baseline. The applicability-domain code exists but no script or artifact reproduces the shipped AD model; it is not part of this release.
+Not done: a catalyst ranking, spin treatment, a barrier/BEP layer, stronger baselines. The applicability-domain code exists but no script or artifact reproduces the shipped AD model; it is not part of this release.
 
 ### Figures
 
