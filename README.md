@@ -1,6 +1,6 @@
 # Ammonia-AI: Auditable ML-Assisted Catalyst Discovery
 
-**CI note:** GitHub Actions is currently unavailable for this account (billing lock). Tests verified locally in a fresh environment (Python 3.13): `pytest` 128 passed, 1 skipped. The CI matrix (Python 3.11 to 3.13) will be restored once Actions is available.
+**Tests:** verified locally in a clean clone of the release branch: `pytest` 153 passed, 3 skipped (the skips need OC20 data that is not in the repository).
 
 Ammonia-AI is a reproducible materials-informatics workflow for exploring transition-metal surfaces for ammonia synthesis. The current release (v0.3.0) predicts OC20 adsorption energies of N*, N2*, NH*, NH2*, NH3* and H* from unrelaxed slab + adsorbate geometry.
 
@@ -198,7 +198,7 @@ python -m pytest -q
 python -m compileall -q src tests intermediates
 ```
 
-The expected local result at v0.3 is 128 passed, 1 skipped (the legacy-era figure of 30 refers to the old suite).
+The expected local result at v0.3 is 153 passed, 3 skipped (the legacy-era figure of 30 refers to the old suite).
 
 Check the workflow command-line interfaces without running data-intensive operations:
 
