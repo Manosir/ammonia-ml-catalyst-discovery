@@ -49,9 +49,8 @@ Class-0 (intermetallic) surfaces are easier: e.g. N 0.593, NH 0.470, H 0.270 eV.
 By OC20 class, pooled six-adsorbate clean MAE: class 0 0.422, class 1 0.531, class 2 0.751, class 3 1.037 (n = 814, CI [0.950, 1.125]).
 
 ### What this supports, and what it does not
-- Supported (rule 1, grouped CV only): the model beats the 3-feature periodic-position baseline for all six adsorbates.
-- **Not yet tested:** rule 1 also requires D to beat B in leave-element-out. That comparison was not run.
-  Until it is, do not read these results as "learned chemistry beyond periodic position" for unseen elements.
+- Supported (rule 1, met in both required settings): the model beats the 3-feature periodic-position baseline in grouped CV for all six adsorbates and in leave-element-out (section 6).
+- The leave-element-out half of rule 1 was run late (protocol Amendment 3) and is reported in section 6.
 - B is a weak baseline. A stronger one (ridge/OLS on all 64 features, composition kNN) was not run.
   Baseline C (d-band descriptor) is not available at screening time (protocol Amendment 1), so no comparison to a classic d-band model exists.
 - NH3 is barely above a constant: 10% skill, Spearman 0.49. Treat NH3 predictions as nearly uninformative for ranking.
@@ -78,6 +77,8 @@ change each element's test set and floor.
 Elements where the model does **not** beat the floor (all rows): Sr (0.721 vs 0.680), Na (0.977 vs 0.929).
 Weak within-N ranking (Spearman on N*): C 0.291, Cl 0.312, N 0.349, Sr 0.400, Na 0.423, H 0.477.
 Elements with no class-0 rows (S, Si, Se, Ge, P, As, Te, Sb, N, Cl, H, C) are only evaluated on anomalous-inclusive rows.
+
+Against baseline B (`results/v03/baselines_loeo.json`, same rows, 54 elements): B 0.819 [0.754, 0.895], model 0.594 [0.551, 0.646], paired D - B -0.225 [-0.273, -0.184]; the model beats B on 53 of 54 elements. Class 0: D - B -0.275 [-0.358, -0.201] over 42 elements. CIs bootstrap over elements; test sets overlap. B is a 3-feature baseline; no stronger one was run.
 
 ## 7. Unseen adsorbate (NH2 held out, H excluded from training)
 val_oos_ads: MAE 0.783 [0.756, 0.812] versus a constant of 0.835 (difference -0.052 [-0.089, -0.016]);
