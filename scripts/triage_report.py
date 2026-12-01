@@ -198,7 +198,7 @@ def main(argv=None) -> int:
         ad_model = load_ad_model(a.ad_model)
     except FileNotFoundError as e:
         print(f"ERROR: {e}", file=sys.stderr)
-        print("Run scripts/validate_uncertainty.py --build first to create ad_model.joblib", file=sys.stderr)
+        print("No script in this repository builds ad_model.joblib (see docs/MODEL_CARD.md, section 12); ammonia_ai.uncertainty.build_ad_model can create one", file=sys.stderr)
         return 1
 
     # Demo mode: evaluate on held-out training systems
