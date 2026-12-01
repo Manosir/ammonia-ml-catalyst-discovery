@@ -157,3 +157,5 @@ only over-bound one. The v0.2 claim of an Rh sign error does **not** hold in v0.
 Pinned in the model manifest: schema `screening-v4-hb-unrelaxed-2026-11`, table MD5
 `cbf25529f32c7f01cc60c4f6f196d125`, 58,387 rows, scikit-learn 1.9.0. Trained model files are attached to
 the GitHub release, not stored in git.
+
+A rerun on 2026-12-01 with `scripts/run_v03.sh` reproduced `eval_control_five.log`, `eval_six.log` and `baselines.log` exactly (apart from timings and the output path), and `interval_coverage.log` to four decimals. Not covered by the script: the data-building chain and the pure-metal check.
