@@ -152,7 +152,7 @@ only over-bound one. The v0.2 claim of an Rh sign error does **not** hold in v0.
 - `results/v03/m3/n_only_metal_comparison.csv` is corrupt (Os atomic-N reference -6.02 eV, Rh NaN) and is not used anywhere.
 - The applicability-domain code exists (`build_ad_model`, `save_ad_model`, `load_ad_model` in `uncertainty.py`), but no script or artifact reproduces the shipped AD model; its outputs are not part of this release.
 - Mapping files list more adsorption entries than the archives contain (e.g. N 16,826 vs 12,123); the cause is not established.
-- GitHub Actions is unavailable (billing lock). Tests were run locally.
+- Tests were run locally in a clean clone of the release branch: 153 passed, 3 skipped (the skips need OC20 data that is not in the repository).
 
 ## 13. Reproduction
 Pinned in the model manifest: schema `screening-v4-hb-unrelaxed-2026-11`, table MD5
