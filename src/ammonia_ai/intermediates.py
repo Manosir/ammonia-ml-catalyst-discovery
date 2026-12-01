@@ -6,7 +6,7 @@ from collections.abc import Iterable
 
 import pandas as pd
 
-ADSORBATES: tuple[str, ...] = ("N2", "N", "NH", "NH2", "NH3")
+ADSORBATES: tuple[str, ...] = ("N2", "N", "NH", "NH2", "NH3", "H")
 LINK_COLUMNS: tuple[str, ...] = ("surface_id", "composition", "facet", "site_id")
 
 

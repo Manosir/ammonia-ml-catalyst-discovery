@@ -4,6 +4,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from ammonia_ai import schema as S
 
@@ -78,6 +79,53 @@ def test_end_to_end_on_synthetic_data(tmp_path):
     row = res["grouped_clean_by_adsorbate"]["ALL"]
     assert row["full"][0] < row["floor"]  # the synthetic signal is learnable: beating the floor is expected
     assert res["features_full"] == 64 and res["features_light"] == 55
+
+
+def test_adsorbates_filtering(tmp_path):
+    """Test that --adsorbates filters the input table correctly."""
+    df = synthetic(n_groups=20, per=10)
+    table, out = tmp_path / "t.parquet", tmp_path / "eval.json"
+    df.to_parquet(table, index=False)
+    args = ["--table", str(table), "--out", str(out), "--registry", "none", "--folds", "3", "--repeats", "1",
+            "--bootstrap", "5", "--max-iter", "20", "--min-rows", "30", "--max-elements", "3", "--mode", "grouped"]
+
+    # Filter to only N and NH2
+    assert ev.main(args + ["--adsorbates", "N,NH2"]) == 0
+    res = json.loads(out.read_text())
+    # Only N and NH2 should appear in results
+    adsorbates_in_results = set(res["grouped_clean_by_adsorbate"].keys()) - {"ALL"}
+    assert adsorbates_in_results == {"N", "NH2"}, f"got {adsorbates_in_results}"
+    # Total rows should be fewer
+    assert res["rows"] < len(df)
+
+
+def test_adsorbates_filter_invalid_raises(tmp_path):
+    """Test that invalid adsorbate names raise an error."""
+    df = synthetic(n_groups=10, per=5)
+    table, out = tmp_path / "t.parquet", tmp_path / "eval.json"
+    df.to_parquet(table, index=False)
+    args = ["--table", str(table), "--out", str(out), "--registry", "none", "--folds", "3", "--repeats", "1",
+            "--bootstrap", "5", "--max-iter", "20", "--min-rows", "30", "--max-elements", "3", "--mode", "grouped"]
+
+    with pytest.raises(SystemExit, match="unknown adsorbates"):
+        ev.main(args + ["--adsorbates", "N,CO"])
+
+
+def test_leave_adsorbate_out_never_trains_on_H(tmp_path, capsys):
+    df = synthetic(n_groups=30, per=20)
+    h = df.sample(frac=0.2, random_state=0).copy()
+    h["adsorbate"] = "H"
+    df = pd.concat([df, h], ignore_index=True)
+    assert (df["adsorbate"] == "H").any()
+    table, out = tmp_path / "t.parquet", tmp_path / "eval.json"
+    df.to_parquet(table, index=False)
+    args = ["--table", str(table), "--out", str(out), "--registry", "none", "--folds", "3", "--repeats", "1",
+            "--bootstrap", "20", "--max-iter", "20", "--min-rows", "30", "--max-elements", "3",
+            "--mode", "leave-adsorbate-out"]
+    assert ev.main(args) == 0
+    line = next(l for l in capsys.readouterr().out.splitlines() if l.startswith("training adsorbates:"))
+    assert "'H'" not in line and "'NH2'" not in line
+
 
 
 def _grouped_mae(df, tmp_path, name):

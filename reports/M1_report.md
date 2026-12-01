@@ -117,11 +117,11 @@ run_all script and saved final model; moving legacy code; README note; a real re
 (c) Interval widths only weakly track error (Spearman 0.23 overall).  
 (d) Nominal coverage is 0.90 (alpha = 0.10, no finite-sample correction). Observed coverage is 0.872 to 0.898, below nominal for every adsorbate; N2 (0.872) also misses the 0.88 acceptance threshold used in validate_uncertainty.py.
 
-## 11. Pure-metal leave-one-metal-out, N*
+## 11. Pure-metal leave-one-pure-bulk-out, N*
 
-![Pure-metal leave-one-metal-out N*](../docs/figures/pure_metal_lomo_N.png)
+![Pure-metal leave-one-pure-bulk-out N*](../docs/figures/pure_metal_lomo_N.png)
 
-Per-row predictions from `results/m3/pure_metal_oof.csv`; script `scripts/generate_h4_figure.py`. For each pure metal: the most-stable-site label (minimum over clean N rows with labels in [-4, +5] eV) against the minimum predicted energy over the same metal's rows.
+Per-row predictions from `results/m3/pure_metal_oof.csv`; script `scripts/generate_h4_figure.py`. For each pure metal: the most-stable-site label (minimum over clean N rows with labels in [-4, +5] eV) against the minimum predicted energy over the same metal's rows. Alloys containing the metal remain in training.
 
 - 26 d-block metals (groups 3-11): Spearman 0.956, MAE 0.595 eV. All 48 elements: Spearman 0.917, MAE 0.746 eV.
 - Groups 6-10 (15 metals): Spearman 0.907, MAE 0.589 eV.

@@ -134,13 +134,12 @@ def complete_contract_features(df: pd.DataFrame) -> pd.DataFrame:
     out["miller_hkl_max"] = hk[:, 0]
     out["miller_norm2"] = hk[:, 1]
 
-    # Reorder so the four derived columns sit in canonical position (after the
-    # 60 candidate columns, before any metadata).
-    head = [c for c in out.columns if c not in S.ADSORBATE_FEATURES and c not in S.MILLER_FEATURES]
-    tail = [c for c in out.columns if c in S.ADSORBATE_FEATURES or c in S.MILLER_FEATURES]
+    # Reorder: non-screening columns (identifiers, metadata) first, then all 64
+    # screening features in canonical order. This places the four derived
+    # features in their correct positions within the 64-feature contract.
+    extras = [c for c in out.columns if c not in S.SCREENING_FEATURES]
     ordered = [c for c in S.SCREENING_FEATURES if c in out.columns]
-    extras = [c for c in head if c not in ordered]
-    out = out[extras + ordered + tail]
+    out = out[extras + ordered]
     return out
 
 
@@ -175,8 +174,11 @@ def main():
 
     sp = pd.read_parquet(a.structure)
     sp = sp[sp.error.isna()]
-    tab = pd.read_parquet(a.table, columns=["system_id", "bulk_symbols"])
-    m = sp.merge(tab, on="system_id")
+    tab = pd.read_parquet(a.table, columns=["system_id", "bulk_symbols", "adsorbate", "miller_index"])
+    m = sp.merge(tab, on="system_id", suffixes=("", "_tab"))
+    # The structure pass already has adsorbate, so drop the duplicate from table
+    if "adsorbate_tab" in m.columns:
+        m = m.drop(columns=["adsorbate_tab"])
     print(f"{len(m):,} rows", flush=True)
 
     rows, missing_en = [], Counter()
@@ -186,7 +188,7 @@ def main():
         cn = np.asarray(r.near_cn, dtype=float)
         tg = np.asarray(r.near_tags, dtype=float)
         k = d <= d[0] + 0.5
-        row = {"system_id": r.system_id}
+        row = {"system_id": r.system_id, "adsorbate": r.adsorbate, "miller_index": r.miller_index}
         row.update(agg("bulk", parse_formula(r.bulk_symbols)))
         row.update(agg("surf", parse_comp(r.surface_comp)))
         row.update(agg("site", Counter(sy[k])))
@@ -204,7 +206,7 @@ def main():
         })
         rows.append(row)
     df = pd.DataFrame(rows)
-    num = [c for c in df.columns if c != "system_id"]
+    num = [c for c in df.columns if c not in ("system_id", "adsorbate", "miller_index")]
     df[num] = df[num].apply(pd.to_numeric, errors="coerce")
     bad = [c for c in df.columns if any(s in c for s in FORBIDDEN)]
     assert not bad, f"audit-only names in candidate features: {bad}"

@@ -1,36 +1,60 @@
 # Ammonia-AI: Auditable ML-Assisted Catalyst Discovery
 
-**CI note:** GitHub Actions is currently unavailable for this account (billing lock). Tests verified locally in a fresh environment (Python 3.13): `pytest` 128 passed, 1 skipped. The CI matrix (Python 3.11 to 3.13) will be restored once Actions is available.
+**Tests:** verified locally in a clean clone of the release branch: `pytest` 153 passed, 3 skipped (the skips need OC20 data that is not in the repository).
 
-Ammonia-AI is a reproducible materials-informatics workflow for exploring transition-metal surfaces for ammonia synthesis. The current release focuses on predicting nitrogen-atom (`N*`) adsorption-energy differences from Open Catalyst 2020 (OC20) IS2RE trajectories using electronic, geometric, compositional, and surface descriptors.
+Ammonia-AI is a reproducible materials-informatics workflow for exploring transition-metal surfaces for ammonia synthesis. The current release (v0.3.0) predicts OC20 adsorption energies of N*, N2*, NH*, NH2*, NH3* and H* from unrelaxed slab + adsorbate geometry.
 
-The repository is designed as a foundation for a future autonomous scientific-agent system. Planned extensions include uncertainty-aware candidate selection, multi-objective optimization, experiment memory, automated validation, and human-approved first-principles calculations.
+## Read this first: what this model can and cannot tell you
 
-> **Current scope:** This release is a descriptor-based `N*` adsorption-energy surrogate. It is not yet a complete microkinetic model, an experimentally validated catalyst predictor, or an autonomous DFT agent.
+- It is a screening surrogate for OC20 RPBE labels. It is not a catalyst ranking: no barriers, kinetics, Gibbs corrections or microkinetics.
+- Against a constant (per-adsorbate mean) it helps a lot for N* and NH* (about 50% lower error), moderately for NH2*, N2* and H* (21 to 32%), and barely for NH3* (10%).
+- Against a 3-feature periodic-position baseline it wins in grouped cross-validation for all six adsorbates, and on unseen elements (54-element leave-element-out: 0.594 vs 0.819 eV; better on 53 of 54 elements). No stronger baseline was run.
+- On unseen elements it does not beat the constant for Sr and Na, and ranks N* poorly for C, Cl, N, Sr, Na and H.
+- Errors on rows where DFT dissociates the adsorbate or reconstructs the surface are about twice the clean-row error. Headline numbers are for clean rows; the all-row MAE is higher.
+- OC20 labels are non-spin-polarized, at about 0.1 ML N coverage, and Ru(0001) N* disagrees with the literature (-0.88 vs -0.29 eV). Nothing here is validated against experiment or other DFT.
 
-## Status (2026-11-21): screening-v3 baseline
+Full results, baselines, failure modes and deviations: [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md). Frozen evaluation protocol: `reports/v0.3_protocol.md`.
 
-The repository now also contains a leak-free multi-adsorbate baseline (N*, N2*, NH*, NH2*, NH3*; thermal Haber-Bosch; unrelaxed slab + adsorbate at a known site), trained and evaluated on all 45,558 OC20 IS2RE trajectories with 64 element-free initial-frame features. Protocol, confidence intervals and limitations: `reports/M1_report.md`.
+## Status (2026-12-01): v0.3
 
-Headline (clean rows, chemical-system grouped CV, untuned): MAE 0.578 eV [0.564, 0.593] against a floor of 0.984 eV; 0.464 eV on intermetallic (class 0) surfaces. Leave-element-out over 54 elements: 0.636 eV against a floor of 1.041 eV.
+Clean rows, chemical-system grouped CV, untuned model, MAE in eV:
 
-**Limitations:** (a) conformal calibration residuals for training rows come from fold models that saw the test fold; (b) the ensemble standard deviation used to normalize calibration residuals is in-sample while test values are out-of-sample; (c) OC20 N coverage is about 0.1 ML or lower against ¼ ML in the literature, and Ru(0001) shows −0.88 vs −0.29 eV, unresolved; (d) Fe/Co/Ni not spin-validated; (e) OC20 label outliers (39 of 1,991 pure-metal rows beyond −4/+5 eV); (f) N2 coverage 0.872; interval widths only weakly track error (Spearman 0.23).
+| adsorbate | constant | model | skill |
+|---|---|---|---|
+| N | 1.388 | 0.696 | 50% |
+| N2 | 0.799 | 0.630 | 21% |
+| NH | 1.111 | 0.594 | 47% |
+| NH2 | 0.783 | 0.533 | 32% |
+| NH3 | 0.388 | 0.349 | 10% |
+| H | 0.526 | 0.409 | 22% |
 
-Not yet done: a catalyst ranking (needs a barrier or microkinetic layer), a saved final model, and a re-placement test of the placement-sensitive features. Run order: `scripts/run_all.sh`.
+Five-adsorbate pooled (N to NH3): 0.578 [0.564, 0.593] against 0.984 (about 41%). Adding H changed the other five by no detectable amount (pre-declared rule). Leave-element-out over 54 elements (six adsorbates, all rows): 0.594 versus 0.923.
 
-### Screening-v3 figures
+Intervals (90% split-conformal, fixed width, all held-out rows): coverage 0.886 to 0.906 for N, N2, NH, NH2 and H; **NH3 misses at 0.833**. Widths are 1.5 to 3.1 eV, so they are wide and non-adaptive.
 
-![Pure-metal leave-one-metal-out, N*](docs/figures/pure_metal_lomo_N.png)
+Not done: a catalyst ranking, spin treatment, a barrier/BEP layer, stronger baselines. The applicability-domain code exists but no script or artifact reproduces the shipped AD model; it is not part of this release.
 
-Leave-one-metal-out N* on 26 d-block pure metals: Spearman 0.956, MAE 0.595 eV (most-stable-site label vs minimum prediction). Strong binders are compressed (Fe, Co, Mo) and Rh has a sign error. Details: `reports/M1_report.md`, section 11.
+### Figures
+
+Pure-bulk N* check (leave-one-pure-bulk-out; alloys containing the metal stay in training; OC20 labels, not literature): on 26 d-block pure metals, Spearman 0.967 and MAE 0.555 eV (most-stable-site label versus minimum prediction). Seven of eight metals of interest (Fe, Co, Mo, Rh, Ru, Ni, Pt) are predicted too weakly bound, Fe and Co by 0.7 to 0.9 eV; Os is over-bound by 0.3 eV. Details: `docs/MODEL_CARD.md` section 11. (The figure `pure_metal_lomo_N.png` still shows v0.2 values and is removed from this page until regenerated.)
 
 ![Interval coverage by reliability tier](docs/figures/coverage_tiers.png)
 
-Split-conformal interval coverage by reliability tier (nominal 0.90). Protocol and limitations: `reports/M1_report.md`, section 10.
+Split-conformal interval coverage by reliability tier (v0.2 figure; nominal 0.90). Protocol and limitations: `reports/M1_report.md`, section 10.
+
+## Reproducing v0.3
+
+`scripts/run_v03.sh` reruns the frozen-protocol evaluation (R0 control, R1 six adsorbates, R2 baselines, R3 interval coverage) and trains the final models from the prebuilt table `results/v03/oc20_adsorbates_features.parquet`. It writes to `results/v03_repro/` and never overwrites `results/v03/`. It needs no GPU and takes about 30 minutes on a laptop CPU. Check the table against `table_md5` in `results/v03/model_manifest.json` first.
+
+It does not cover raw OC20 extraction, the audit, the structure pass or the table build (the older `scripts/run_all.sh` documents that chain for v0.2 paths), nor the pure-metal R4 check. A fresh rerun is expected to match the committed results closely, not bit for bit, across scikit-learn versions (v0.3 used 1.9.0).
+
+## Legacy Stage 1 (N*-only model, kept for provenance)
+
+Everything from here to the end of this file, except Licence, References and Author, documents the legacy 16-feature N* workflow under `intermediates/n_adsorption/`. It is not the v0.3 screening model described above.
 
 ## Stage 1 result (superseded for screening)
 
-> Superseded by the screening-v3 baseline above. The table below describes an N*-only model on a label-filtered 4,849-row subset with random splits and three final-frame features, which are unavailable for an unrelaxed candidate. A grouped re-evaluation gives MAE 0.786 eV with all 16 features, 0.814 eV without the three final-frame ones and 0.823 eV from composition alone. Details: `intermediates/n_adsorption/LEGACY.md`.
+> Superseded by the v0.3 screening model above. The table below describes an N*-only model on a label-filtered 4,849-row subset with random splits and three final-frame features, which are unavailable for an unrelaxed candidate. A grouped re-evaluation gives MAE 0.786 eV with all 16 features, 0.814 eV without the three final-frame ones and 0.823 eV from composition alone. Details: `intermediates/n_adsorption/LEGACY.md`.
 
 
 The current model-ready dataset contains **4,849 OC20 `N*` systems** after descriptor, energy, adsorbate, metallic-slab, and metadata filtering.
@@ -174,23 +198,7 @@ python -m pytest -q
 python -m compileall -q src tests intermediates
 ```
 
-The expected local test result is:
-
-```text
-30 passed
-```
-
-Verify the canonical package imports and feature count:
-
-```bash
-python - <<'PY'
-from ammonia_ai import FEATURE_COLUMNS, TARGET_COLUMN
-
-assert len(FEATURE_COLUMNS) == 16
-assert TARGET_COLUMN == "delta_E_ads"
-print("Canonical feature contract: OK")
-PY
-```
+The expected local result at v0.3 is 153 passed, 3 skipped (the legacy-era figure of 30 refers to the old suite).
 
 Check the workflow command-line interfaces without running data-intensive operations:
 
@@ -336,42 +344,9 @@ results/n_adsorption/sabatier_volcano.png
 
 The model manifest should be retained with any model artifact distributed outside Git. It records the feature contract and reproducibility information needed to determine whether a model can safely be used with a candidate table.
 
-## Canonical 16-feature contract
+## Feature contracts
 
-The model expects these features in exactly this order:
-
-```text
-d_band_center_slab
-d_band_center_site
-d_band_center_primary
-metallic_radius
-electronegativity
-d_electrons
-primary_metal_frac
-tm_frac
-n_distinct_TM
-gcn_initial
-ads_height
-mean_ads_force
-facet_roughness
-shift
-n_N_ads
-n_surface_atoms
-```
-
-The authoritative definition is maintained in:
-
-```text
-src/ammonia_ai/schema.py
-```
-
-New code should import the contract rather than defining a second local feature list:
-
-```python
-from ammonia_ai.schema import FEATURE_COLUMNS, TARGET_COLUMN
-```
-
-The schema utilities support the transition between canonical `system_id` and legacy `sid` inputs. The canonical spelling for new files is `system_id`.
+The v0.3 screening contract is defined in `src/ammonia_ai/schema.py`: `SCREENING_FEATURES` has 64 element-free initial-frame features (`SCHEMA_VERSION = screening-v4-hb-unrelaxed-2026-11`). The legacy 16-feature N* model used final-frame descriptors that are unavailable for an unrelaxed candidate; the old `FEATURE_COLUMNS` list was removed deliberately (a test asserts it stays removed). The legacy scripts under `intermediates/n_adsorption/` carry their own feature lists and are kept for provenance only.
 
 ## Model diagnostics and prediction
 
@@ -507,7 +482,7 @@ Run the local test suite with:
 python -m pytest -q
 ```
 
-The tests cover the canonical 16-feature contract, missing and non-numeric feature values, current and legacy identifier schemas, duplicate identifiers, metadata completeness, model feature-count detection, GCN frame selection, and site-local d-band behavior.
+The tests cover the 64-feature screening contract (including a registry check and a guard against the removed legacy list), missing and non-numeric feature values, current and legacy identifier schemas, duplicate identifiers, metadata completeness, model feature-count detection, GCN frame selection, and site-local d-band behavior.
 
 GitHub Actions uses:
 

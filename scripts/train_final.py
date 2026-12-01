@@ -23,7 +23,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostin
 from ammonia_ai import schema as S
 
 ANOMALY_CODES = {1: "dissociated", 2: "desorbed", 3: "surface_changed"}
-EVALUATION_REFERENCE = "reports/evaluation_2026-11-14.json"
+EVALUATION_REFERENCE = "results/v03/eval_six.json"
 
 
 def file_md5(path: Path) -> str:

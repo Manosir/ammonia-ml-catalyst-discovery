@@ -1,0 +1,31 @@
+cac61f6
+58,387 rows | 52,557 clean | 4,419 chemical systems
+  repeat 1/3, fold 1/5 done
+  repeat 1/3, fold 2/5 done
+  repeat 1/3, fold 3/5 done
+  repeat 1/3, fold 4/5 done
+  repeat 1/3, fold 5/5 done
+  repeat 2/3, fold 1/5 done
+  repeat 2/3, fold 2/5 done
+  repeat 2/3, fold 3/5 done
+  repeat 2/3, fold 4/5 done
+  repeat 2/3, fold 5/5 done
+  repeat 3/3, fold 1/5 done
+  repeat 3/3, fold 2/5 done
+  repeat 3/3, fold 3/5 done
+  repeat 3/3, fold 4/5 done
+  repeat 3/3, fold 5/5 done
+  N (all): coverage=0.8931 [0.8838, 0.9019] width=3.0964 n=12123 PASS
+  N (clean): coverage=0.9027 [0.8942, 0.9102] width=3.0964 n=11561 PASS
+  N2 (all): coverage=0.9061 [0.8967, 0.9142] width=2.7452 n=6211 PASS
+  N2 (clean): coverage=0.9025 [0.8928, 0.9116] width=2.7453 n=4595 PASS
+  NH (all): coverage=0.8928 [0.8846, 0.9016] width=2.5909 n=10438 PASS
+  NH (clean): coverage=0.9016 [0.8933, 0.9087] width=2.5910 n=10101 PASS
+  NH2 (all): coverage=0.8857 [0.8760, 0.8955] width=2.2863 n=8842 PASS
+  NH2 (clean): coverage=0.9007 [0.8912, 0.9103] width=2.2863 n=8226 PASS
+  NH3 (all): coverage=0.8333 [0.8221, 0.8440] width=1.4756 n=7944 FAIL
+  NH3 (clean): coverage=0.9007 [0.8910, 0.9100] width=1.4757 n=5725 PASS
+  H (all): coverage=0.8886 [0.8797, 0.8980] width=1.7718 n=12829 PASS
+  H (clean): coverage=0.9008 [0.8925, 0.9088] width=1.7719 n=12349 PASS
+
+wrote results/v03/interval_coverage.json

@@ -1,4 +1,4 @@
-"""Pure-metal leave-one-metal-out N*: most-stable-site label vs min prediction."""
+"""Pure-metal leave-one-pure-bulk-out N*: most-stable-site label vs min prediction."""
 from pathlib import Path
 import pandas as pd
 import matplotlib
@@ -53,7 +53,7 @@ for _, r in T.iterrows():
                 fontweight="bold" if r.metal in HIGHLIGHT else "normal")
 ax.set_xlim(lim); ax.set_ylim(lim); ax.set_aspect("equal")
 ax.set_xlabel("Most-stable-site label E_ads (eV)"); ax.set_ylabel("Minimum predicted E_ads (eV)")
-ax.set_title(f"N*, d-block pure metals (groups 3-11), leave-one-metal-out\nn={len(T)} metals, Spearman {rho:.2f}, MAE {mae:.2f} eV, "
+ax.set_title(f"N*, d-block pure metals (groups 3-11), leave-one-pure-bulk-out\nn={len(T)} metals, Spearman {rho:.2f}, MAE {mae:.2f} eV, "
              f"labels outside [{LO:g}, {HI:g}] eV removed", fontsize=9)
 fig.tight_layout()
 Path("docs/figures").mkdir(parents=True, exist_ok=True)

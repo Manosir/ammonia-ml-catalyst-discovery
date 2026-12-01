@@ -1,0 +1,4 @@
+Folder: results/v03/m3
+  All elements:        n= 48, Spearman=0.922, MAE=0.695 eV
+  Groups 3-11 (d-block): n= 26, Spearman=0.967, MAE=0.555 eV
+  Groups 6-10 (d-block): n= 15, Spearman=0.921, MAE=0.514 eV

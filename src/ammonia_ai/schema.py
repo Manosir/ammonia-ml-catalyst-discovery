@@ -12,7 +12,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-SCHEMA_VERSION = "screening-v3-hb-unrelaxed-2026-11"
+SCHEMA_VERSION = "screening-v4-hb-unrelaxed-2026-11"
 DEFAULT_REGISTRY = Path(__file__).resolve().parents[2] / "results/adsorbates/feature_availability.csv"
 
 # ---------------------------------------------------------------------------------------------
@@ -56,7 +56,7 @@ SITE_DEPENDENT_FEATURES: tuple[str, ...] = tuple(
 )
 
 ADSORBATE_COMPOSITION: dict[str, tuple[int, int]] = {
-    "N": (1, 0), "N2": (2, 0), "NH": (1, 1), "NH2": (1, 2), "NH3": (1, 3),
+    "N": (1, 0), "N2": (2, 0), "NH": (1, 1), "NH2": (1, 2), "NH3": (1, 3), "H": (0, 1),
 }
 
 # ---------------------------------------------------------------------------------------------
@@ -86,6 +86,10 @@ PROVENANCE_COLUMNS: tuple[str, ...] = (
 OC20_UNVERIFIED: tuple[str, ...] = ("split",)  # pickle value names differ from the official docs
 OC20_METADATA_COLUMNS: tuple[str, ...] = ("bulk_symbols", "miller_index", "top", "adsorption_site", "class")
 DERIVED_AUDIT_COLUMNS: tuple[str, ...] = ("anomaly_label", "is_clean_primary_regression_row")
+# Legacy Stage-1 features (final-frame or DFT-dependent) — documented in registry but not part of screening contract
+LEGACY_FEATURES: tuple[str, ...] = (
+    "ads_height_final", "mean_ads_force", "d_band_center_site", "d_band_center_slab_dft", "forces_initial",
+)
 METADATA_COLUMNS: tuple[str, ...] = (
     "system_id", "bulk_mpid", "bulk_reduced_formula", "bulk_symbols", "ads_id", "adsorbate",
     "miller_index", "shift", "mapping_adsorbate",

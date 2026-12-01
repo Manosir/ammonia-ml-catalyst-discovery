@@ -29,7 +29,7 @@ from ammonia_ai import schema as S
 
 warnings.filterwarnings("ignore")
 
-ADSORBATES = ["N", "N2", "NH", "NH2", "NH3"]
+ADSORBATES = ["N", "N2", "NH", "NH2", "NH3", "H"]
 ANOMALY_NAMES = {0: "none", 1: "dissociated", 2: "desorbed", 3: "surface changed"}
 REQUIRED = ["adsorbate", "class", "anomaly", "split", "bulk_chemsys", "bulk_symbols",
             "adsorption_energy_eV", "is_clean_primary_regression_row"]
@@ -253,11 +253,13 @@ def run_leave_element_out(c, X, a, results):
 
 
 def run_leave_adsorbate_out(c, X, a, results, held="NH2"):
-    print(f"\n==== 4. LEAVE-ADSORBATE-OUT: {held} unseen (train: clean, split == 'train', no {held}; adsorbate described by nN and nH) ====", flush=True)
-    tr = np.where(c.clean & (c.split == "train") & (c.ads != held))[0]
+    print(f"\n==== 4. LEAVE-ADSORBATE-OUT: {held} unseen (train: clean, split == 'train', no {held} and no H; adsorbate described by nN and nH) ====", flush=True)
+    tr = np.where(c.clean & (c.split == "train") & (c.ads != held) & (c.ads != "H"))[0]
     mu = pd.Series(c.y[tr]).groupby(c.ads[tr]).mean()
     const = float((mu["NH"] + mu["NH3"]) / 2)
     models = {name: make_regressor(a.max_iter).fit(X[name][tr], c.y[tr]) for name in ("full", "light")}
+    train_ads = sorted(set(c.ads[tr]))
+    print(f"training adsorbates: {train_ads}")
     print(f"constant baseline = mean of the NH and NH3 training means = {const:.3f} eV")
     results["leave_adsorbate_out"] = {}
     for sp in ("val_oos_ads", "val_oos_ads_bulk"):
@@ -340,6 +342,7 @@ def main(argv=None):
     ap.add_argument("--out", default="results/evaluation_screening.json")
     ap.add_argument("--mode", default="all", choices=["all", "grouped", "official", "leave-element-out", "leave-adsorbate-out", "anomaly"])
     ap.add_argument("--registry", default=str(S.DEFAULT_REGISTRY), help="registry CSV, or 'none' (tests only)")
+    ap.add_argument("--adsorbates", default="all", help="comma-separated list of adsorbates to include (default: all); e.g., 'N,NH,NH2' or 'all'")
     ap.add_argument("--folds", type=int, default=5)
     ap.add_argument("--repeats", type=int, default=3)
     ap.add_argument("--bootstrap", type=int, default=1000)
@@ -352,6 +355,18 @@ def main(argv=None):
 
     t0 = time.time()
     df = load_table(a.table, None if str(a.registry).lower() == "none" else a.registry)
+
+    # Filter by adsorbates if requested
+    if a.adsorbates.lower() != "all":
+        requested = {x.strip().upper() for x in a.adsorbates.split(",")}
+        valid = set(ADSORBATES)
+        invalid = requested - valid
+        if invalid:
+            raise SystemExit(f"unknown adsorbates in --adsorbates: {sorted(invalid)}; valid: {sorted(valid)}")
+        df = df[df["adsorbate"].str.upper().isin(requested)].reset_index(drop=True)
+        if len(df) == 0:
+            raise SystemExit(f"no rows remaining after filtering to adsorbates {sorted(requested)}")
+
     full = list(S.SCREENING_FEATURES)
     light = [col for col in full if col not in set(S.PLACEMENT_SENSITIVE_FEATURES)]
     X = {"full": df[full].to_numpy(dtype=float), "light": df[light].to_numpy(dtype=float)}

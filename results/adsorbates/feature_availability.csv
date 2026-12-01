@@ -1,0 +1,100 @@
+name,role,source,available_at_screening,extra_step_needed,implemented,leakage_risk,note
+ads_nN,feature,"adsorbate identity (numbers of N and H atoms), chosen by the user",yes,none,yes,low,
+ads_nH,feature,"adsorbate identity (numbers of N and H atoms), chosen by the user",yes,none,yes,low,
+miller_hkl_max,feature,slab Miller index (numeric encoding),yes,none,yes,low,
+miller_norm2,feature,slab Miller index (numeric encoding),yes,none,yes,low,
+bulk_en_mean,feature,bulk composition x tabulated element properties,yes,none,yes,low,
+bulk_en_min,feature,bulk composition x tabulated element properties,yes,none,yes,low,
+bulk_en_max,feature,bulk composition x tabulated element properties,yes,none,yes,low,
+bulk_en_rng,feature,bulk composition x tabulated element properties,yes,none,yes,low,
+bulk_group_mean,feature,bulk composition x tabulated element properties,yes,none,yes,low,
+bulk_group_min,feature,bulk composition x tabulated element properties,yes,none,yes,low,
+bulk_group_max,feature,bulk composition x tabulated element properties,yes,none,yes,low,
+bulk_group_rng,feature,bulk composition x tabulated element properties,yes,none,yes,low,
+bulk_period_mean,feature,bulk composition x tabulated element properties,yes,none,yes,low,
+bulk_period_min,feature,bulk composition x tabulated element properties,yes,none,yes,low,
+bulk_period_max,feature,bulk composition x tabulated element properties,yes,none,yes,low,
+bulk_period_rng,feature,bulk composition x tabulated element properties,yes,none,yes,low,
+surf_en_mean,feature,surface-layer composition of the initial slab (tag 1) x tabulated element properties,yes,none,yes,low,
+surf_en_min,feature,surface-layer composition of the initial slab (tag 1) x tabulated element properties,yes,none,yes,low,
+surf_en_max,feature,surface-layer composition of the initial slab (tag 1) x tabulated element properties,yes,none,yes,low,
+surf_en_rng,feature,surface-layer composition of the initial slab (tag 1) x tabulated element properties,yes,none,yes,low,
+surf_group_mean,feature,surface-layer composition of the initial slab (tag 1) x tabulated element properties,yes,none,yes,low,
+surf_group_min,feature,surface-layer composition of the initial slab (tag 1) x tabulated element properties,yes,none,yes,low,
+surf_group_max,feature,surface-layer composition of the initial slab (tag 1) x tabulated element properties,yes,none,yes,low,
+surf_group_rng,feature,surface-layer composition of the initial slab (tag 1) x tabulated element properties,yes,none,yes,low,
+surf_period_mean,feature,surface-layer composition of the initial slab (tag 1) x tabulated element properties,yes,none,yes,low,
+surf_period_min,feature,surface-layer composition of the initial slab (tag 1) x tabulated element properties,yes,none,yes,low,
+surf_period_max,feature,surface-layer composition of the initial slab (tag 1) x tabulated element properties,yes,none,yes,low,
+surf_period_rng,feature,surface-layer composition of the initial slab (tag 1) x tabulated element properties,yes,none,yes,low,
+site_en_mean,feature,slab atoms within d_min + 0.5 A of the adsorbate (initial frame) x tabulated element properties,yes,site enumeration,yes,low,
+site_en_min,feature,slab atoms within d_min + 0.5 A of the adsorbate (initial frame) x tabulated element properties,yes,site enumeration,yes,low,
+site_en_max,feature,slab atoms within d_min + 0.5 A of the adsorbate (initial frame) x tabulated element properties,yes,site enumeration,yes,low,
+site_en_rng,feature,slab atoms within d_min + 0.5 A of the adsorbate (initial frame) x tabulated element properties,yes,site enumeration,yes,low,
+site_group_mean,feature,slab atoms within d_min + 0.5 A of the adsorbate (initial frame) x tabulated element properties,yes,site enumeration,yes,low,
+site_group_min,feature,slab atoms within d_min + 0.5 A of the adsorbate (initial frame) x tabulated element properties,yes,site enumeration,yes,low,
+site_group_max,feature,slab atoms within d_min + 0.5 A of the adsorbate (initial frame) x tabulated element properties,yes,site enumeration,yes,low,
+site_group_rng,feature,slab atoms within d_min + 0.5 A of the adsorbate (initial frame) x tabulated element properties,yes,site enumeration,yes,low,
+site_period_mean,feature,slab atoms within d_min + 0.5 A of the adsorbate (initial frame) x tabulated element properties,yes,site enumeration,yes,low,
+site_period_min,feature,slab atoms within d_min + 0.5 A of the adsorbate (initial frame) x tabulated element properties,yes,site enumeration,yes,low,
+site_period_max,feature,slab atoms within d_min + 0.5 A of the adsorbate (initial frame) x tabulated element properties,yes,site enumeration,yes,low,
+site_period_rng,feature,slab atoms within d_min + 0.5 A of the adsorbate (initial frame) x tabulated element properties,yes,site enumeration,yes,low,
+bulk_tm_frac,feature,bulk composition x tabulated element properties,yes,none,yes,low,
+bulk_nm_frac,feature,bulk composition x tabulated element properties,yes,none,yes,low,
+bulk_n_elem,feature,bulk composition x tabulated element properties,yes,none,yes,low,
+surf_tm_frac,feature,surface-layer composition of the initial slab (tag 1) x tabulated element properties,yes,none,yes,low,
+surf_nm_frac,feature,surface-layer composition of the initial slab (tag 1) x tabulated element properties,yes,none,yes,low,
+surf_n_elem,feature,surface-layer composition of the initial slab (tag 1) x tabulated element properties,yes,none,yes,low,
+site_tm_frac,feature,slab atoms within d_min + 0.5 A of the adsorbate (initial frame) x tabulated element properties,yes,site enumeration,yes,low,
+site_nm_frac,feature,slab atoms within d_min + 0.5 A of the adsorbate (initial frame) x tabulated element properties,yes,site enumeration,yes,low,
+site_n_elem,feature,slab atoms within d_min + 0.5 A of the adsorbate (initial frame) x tabulated element properties,yes,site enumeration,yes,low,
+geo_d_min,feature,initial-frame adsorbate-slab distances and heights (minimum image),yes,site enumeration,yes,low,placement-sensitive: depends on how the adsorbate was positioned
+geo_h_nn1,feature,initial-frame adsorbate-slab distances and heights (minimum image),yes,site enumeration,yes,low,placement-sensitive: depends on how the adsorbate was positioned
+geo_h_k3,feature,initial-frame adsorbate-slab distances and heights (minimum image),yes,site enumeration,yes,low,placement-sensitive: depends on how the adsorbate was positioned
+geo_h_site,feature,initial-frame adsorbate-slab distances and heights (minimum image),yes,site enumeration,yes,low,placement-sensitive: depends on how the adsorbate was positioned
+geo_h_top,feature,initial-frame adsorbate-slab distances and heights (minimum image),yes,site enumeration,yes,low,placement-sensitive: depends on how the adsorbate was positioned
+geo_h_plane,feature,initial-frame adsorbate-slab distances and heights (minimum image),yes,site enumeration,yes,low,placement-sensitive: depends on how the adsorbate was positioned
+geo_min_dist_all,feature,initial-frame adsorbate-slab distances and heights (minimum image),yes,site enumeration,yes,low,placement-sensitive: depends on how the adsorbate was positioned
+topo_n_site_atoms,feature,initial-frame nearest slab atoms around the adsorbate,yes,site enumeration,yes,low,
+topo_gap2,feature,initial-frame nearest slab atoms around the adsorbate,yes,site enumeration,yes,low,placement-sensitive: depends on how the adsorbate was positioned
+topo_gap3,feature,initial-frame nearest slab atoms around the adsorbate,yes,site enumeration,yes,low,placement-sensitive: depends on how the adsorbate was positioned
+cn_slab_mean,feature,"initial-frame slab coordination numbers (real cell, 1.2 x covalent radii)",yes,none,yes,low,
+cn_gcn_site,feature,"initial-frame slab coordination numbers (real cell, 1.2 x covalent radii)",yes,site enumeration,yes,low,
+cn_site_mean,feature,"initial-frame slab coordination numbers (real cell, 1.2 x covalent radii)",yes,site enumeration,yes,low,
+cn_site_max,feature,"initial-frame slab coordination numbers (real cell, 1.2 x covalent radii)",yes,site enumeration,yes,low,
+cn_site_tag1_frac,feature,"initial-frame slab coordination numbers (real cell, 1.2 x covalent radii)",yes,site enumeration,yes,low,
+ads_height_final_audit,excluded,relaxed or target-derived quantity,no,relaxation or DFT,yes,high,audit only
+mean_ads_force_final_audit,excluded,relaxed or target-derived quantity,no,relaxation or DFT,yes,high,audit only
+energy_initial_eV,excluded,relaxed or target-derived quantity,no,relaxation or DFT,yes,high,audit only
+energy_final_eV,excluded,relaxed or target-derived quantity,no,relaxation or DFT,yes,high,audit only
+relaxation_energy_change_eV,excluded,relaxed or target-derived quantity,no,relaxation or DFT,yes,high,audit only
+reference_energy,excluded,relaxed or target-derived quantity,no,relaxation or DFT,yes,high,audit only
+anomaly,label_filter,relaxed or target-derived quantity,no,relaxation or DFT,yes,high,audit only
+official_adsorption_energy_eV,target,relaxed or target-derived quantity,no,relaxation or DFT,yes,high,audit only
+n_frames,excluded,last-frame or trajectory quantity from the structure pass,no,relaxation,yes,high,audit only
+slab_disp_max,excluded,last-frame or trajectory quantity from the structure pass,no,relaxation,yes,high,audit only
+slab_disp_rms,excluded,last-frame or trajectory quantity from the structure pass,no,relaxation,yes,high,audit only
+slab_n_disp_gt_0p5,excluded,last-frame or trajectory quantity from the structure pass,no,relaxation,yes,high,audit only
+surf_disp_max,excluded,last-frame or trajectory quantity from the structure pass,no,relaxation,yes,high,audit only
+surf_n_disp_gt_0p5,excluded,last-frame or trajectory quantity from the structure pass,no,relaxation,yes,high,audit only
+bind_disp_total,excluded,last-frame or trajectory quantity from the structure pass,no,relaxation,yes,high,audit only
+bind_disp_z,excluded,last-frame or trajectory quantity from the structure pass,no,relaxation,yes,high,audit only
+d_min_ads_slab_final,excluded,last-frame or trajectory quantity from the structure pass,no,relaxation,yes,high,audit only
+h_k3_final,excluded,last-frame or trajectory quantity from the structure pass,no,relaxation,yes,high,audit only
+h_top_final,excluded,last-frame or trajectory quantity from the structure pass,no,relaxation,yes,high,audit only
+max_force_final,excluded,last-frame or trajectory quantity from the structure pass,no,relaxation,yes,high,audit only
+e_first,excluded,last-frame or trajectory quantity from the structure pass,no,relaxation,yes,high,audit only
+e_last,excluded,last-frame or trajectory quantity from the structure pass,no,relaxation,yes,high,audit only
+ads_height_final,excluded,legacy Stage-1 feature (final-frame or DFT-dependent),no,relaxation or DFT,yes,high,not screening-available
+mean_ads_force,excluded,legacy Stage-1 feature (final-frame or DFT-dependent),no,relaxation or DFT,yes,high,not screening-available
+d_band_center_site,excluded,legacy Stage-1 feature (final-frame or DFT-dependent),no,relaxation or DFT,yes,high,not screening-available
+d_band_center_slab_dft,excluded,legacy Stage-1 feature (final-frame or DFT-dependent),no,relaxation or DFT,yes,high,not screening-available
+forces_initial,excluded,legacy Stage-1 feature (final-frame or DFT-dependent),no,relaxation or DFT,yes,high,not screening-available
+adsorption_energy_eV,target,energy_final - reference_energy (OC20 official),no,relaxation,yes,n/a,primary supervised target
+system_id,identifier,OC20,no,none,yes,n/a,never a feature
+bulk_id,identifier,OC20,no,none,yes,n/a,never a feature
+ads_id,identifier,OC20,no,none,yes,n/a,never a feature
+bulk_mpid,group_key,bulk metadata,no,none,yes,n/a,"grouped split key, never a feature"
+bulk_reduced_formula,group_key,bulk metadata,no,none,yes,n/a,"grouped split key, never a feature"
+bulk_chemsys,group_key,bulk metadata,no,none,yes,n/a,"grouped split key, never a feature"
+adsorbate,context,adsorbate label,no,none,yes,n/a,enters through ads_nN / ads_nH
