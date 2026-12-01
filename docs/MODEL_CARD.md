@@ -78,7 +78,7 @@ Elements where the model does **not** beat the floor (all rows): Sr (0.721 vs 0.
 Weak within-N ranking (Spearman on N*): C 0.291, Cl 0.312, N 0.349, Sr 0.400, Na 0.423, H 0.477.
 Elements with no class-0 rows (S, Si, Se, Ge, P, As, Te, Sb, N, Cl, H, C) are only evaluated on anomalous-inclusive rows.
 
-Against baseline B (`results/v03/baselines_loeo.json`, same rows, 54 elements): B 0.819 [0.754, 0.895], model 0.594 [0.551, 0.646], paired D - B -0.225 [-0.273, -0.184]; the model beats B on 53 of 54 elements. Class 0: D - B -0.275 [-0.358, -0.201] over 42 elements. CIs bootstrap over elements; test sets overlap. B is a 3-feature baseline; no stronger one was run.
+Against baseline B (`results/v03/baselines_loeo.json`, same rows, 54 elements): B 0.819 [0.754, 0.895], model 0.594 [0.551, 0.646], paired D - B -0.225 [-0.273, -0.184]; the model beats B on 53 of 54 elements (the exception is Sr: B 0.685 vs model 0.721 eV). Class 0: D - B -0.275 [-0.358, -0.201] over 42 elements. CIs bootstrap over elements; test sets overlap. B is a 3-feature baseline; no stronger one was run.
 
 ## 7. Unseen adsorbate (NH2 held out, H excluded from training)
 val_oos_ads: MAE 0.783 [0.756, 0.812] versus a constant of 0.835 (difference -0.052 [-0.089, -0.016]);
