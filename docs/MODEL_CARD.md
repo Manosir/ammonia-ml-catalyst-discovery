@@ -149,7 +149,7 @@ only over-bound one. The v0.2 claim of an Rh sign error does **not** hold in v0.
 - Protocol Amendment 1 (baseline C unavailable) and Amendment 2 (primary coverage on all rows) were written before the results they govern.
 - Baselines: an initial Claude-Code-written script had bugs (wrong folds, pooled model) and was replaced before any result was used.
 - `results/v03/m3/n_only_metal_comparison.csv` is corrupt (Os atomic-N reference -6.02 eV, Rh NaN) and is not used anywhere.
-- The applicability-domain model has no build script; its outputs are not reproducible and are not part of this release.
+- The applicability-domain code exists (`build_ad_model`, `save_ad_model`, `load_ad_model` in `uncertainty.py`), but no script or artifact reproduces the shipped AD model; its outputs are not part of this release.
 - Mapping files list more adsorption entries than the archives contain (e.g. N 16,826 vs 12,123); the cause is not established.
 - GitHub Actions is unavailable (billing lock). Tests were run locally.
 
