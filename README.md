@@ -32,7 +32,7 @@ Five-adsorbate pooled (N to NH3): 0.578 [0.564, 0.593] against 0.984 (about 41%)
 
 Intervals (90% split-conformal, fixed width, all held-out rows): coverage 0.886 to 0.906 for N, N2, NH, NH2 and H; **NH3 misses at 0.833**. Widths are 1.5 to 3.1 eV, so they are wide and non-adaptive.
 
-Not done: a catalyst ranking, spin treatment, a barrier/BEP layer, stronger baselines, leave-element-out comparison to the periodic-position baseline. The applicability-domain model has no build script and is not part of this release.
+Not done: a catalyst ranking, spin treatment, a barrier/BEP layer, stronger baselines, leave-element-out comparison to the periodic-position baseline. The applicability-domain code exists but no script or artifact reproduces the shipped AD model; it is not part of this release.
 
 ### Figures
 
@@ -338,42 +338,9 @@ results/n_adsorption/sabatier_volcano.png
 
 The model manifest should be retained with any model artifact distributed outside Git. It records the feature contract and reproducibility information needed to determine whether a model can safely be used with a candidate table.
 
-## Canonical 16-feature contract
+## Feature contracts
 
-The model expects these features in exactly this order:
-
-```text
-d_band_center_slab
-d_band_center_site
-d_band_center_primary
-metallic_radius
-electronegativity
-d_electrons
-primary_metal_frac
-tm_frac
-n_distinct_TM
-gcn_initial
-ads_height
-mean_ads_force
-facet_roughness
-shift
-n_N_ads
-n_surface_atoms
-```
-
-The authoritative definition is maintained in:
-
-```text
-src/ammonia_ai/schema.py
-```
-
-New code should import the contract rather than defining a second local feature list:
-
-```python
-from ammonia_ai.schema import FEATURE_COLUMNS, TARGET_COLUMN
-```
-
-The schema utilities support the transition between canonical `system_id` and legacy `sid` inputs. The canonical spelling for new files is `system_id`.
+The v0.3 screening contract is defined in `src/ammonia_ai/schema.py`: `SCREENING_FEATURES` has 64 element-free initial-frame features (`SCHEMA_VERSION = screening-v4-hb-unrelaxed-2026-11`). The legacy 16-feature N* model used final-frame descriptors that are unavailable for an unrelaxed candidate; the old `FEATURE_COLUMNS` list was removed deliberately (a test asserts it stays removed). The legacy scripts under `intermediates/n_adsorption/` carry their own feature lists and are kept for provenance only.
 
 ## Model diagnostics and prediction
 
@@ -509,7 +476,7 @@ Run the local test suite with:
 python -m pytest -q
 ```
 
-The tests cover the canonical 16-feature contract, missing and non-numeric feature values, current and legacy identifier schemas, duplicate identifiers, metadata completeness, model feature-count detection, GCN frame selection, and site-local d-band behavior.
+The tests cover the 64-feature screening contract (including a registry check and a guard against the removed legacy list), missing and non-numeric feature values, current and legacy identifier schemas, duplicate identifiers, metadata completeness, model feature-count detection, GCN frame selection, and site-local d-band behavior.
 
 GitHub Actions uses:
 
