@@ -42,6 +42,12 @@ Pure-bulk N* check (leave-one-pure-bulk-out; alloys containing the metal stay in
 
 Split-conformal interval coverage by reliability tier (v0.2 figure; nominal 0.90). Protocol and limitations: `reports/M1_report.md`, section 10.
 
+## Reproducing v0.3
+
+`scripts/run_v03.sh` reruns the frozen-protocol evaluation (R0 control, R1 six adsorbates, R2 baselines, R3 interval coverage) and trains the final models from the prebuilt table `results/v03/oc20_adsorbates_features.parquet`. It writes to `results/v03_repro/` and never overwrites `results/v03/`. It needs no GPU and takes about 25 minutes on a laptop CPU. Check the table against `table_md5` in `results/v03/model_manifest.json` first.
+
+It does not cover raw OC20 extraction, the audit, the structure pass or the table build (the older `scripts/run_all.sh` documents that chain for v0.2 paths), nor the pure-metal R4 check. A fresh rerun is expected to match the committed results closely, not bit for bit, across scikit-learn versions (v0.3 used 1.9.0).
+
 ## Legacy Stage 1 (N*-only model, kept for provenance)
 
 Everything from here to the end of this file, except Licence, References and Author, documents the legacy 16-feature N* workflow under `intermediates/n_adsorption/`. It is not the v0.3 screening model described above.
