@@ -7,6 +7,7 @@ Ammonia-AI is a reproducible materials-informatics workflow for exploring transi
 ## Read this first: what this model can and cannot tell you
 
 - It is a screening surrogate for OC20 RPBE labels. It is not a catalyst ranking: no barriers, kinetics, Gibbs corrections or microkinetics.
+- Nothing here demonstrates scaling relations, volcano (Sabatier) behaviour, coverage or co-adsorbate effects, or d-band reasoning. Those are context, not results.
 - Against a constant (per-adsorbate mean) it helps a lot for N* and NH* (about 50% lower error), moderately for NH2*, N2* and H* (21 to 32%), and barely for NH3* (10%).
 - Against a 3-feature periodic-position baseline it wins in grouped cross-validation for all six adsorbates, and on unseen elements (54-element leave-element-out: 0.594 vs 0.819 eV; better on 53 of 54 elements). No stronger baseline was run.
 - On unseen elements it does not beat the constant for Sr and Na, and ranks N* poorly for C, Cl, N, Sr, Na and H.
@@ -28,7 +29,7 @@ Clean rows, chemical-system grouped CV, untuned model, MAE in eV:
 | NH3 | 0.388 | 0.349 | 10% |
 | H | 0.526 | 0.409 | 22% |
 
-Five-adsorbate pooled (N to NH3): 0.578 [0.564, 0.593] against 0.984 (about 41%). Adding H changed the other five by no detectable amount (pre-declared rule). Leave-element-out over 54 elements (six adsorbates, all rows): 0.594 versus 0.923.
+Five-adsorbate pooled (N to NH3): 0.578 [0.564, 0.593] against 0.984 (about 41%). Adding H changed the other five by no detectable amount (pre-declared rule). Leave-element-out over 54 elements (six adsorbates, clean test rows): 0.594 versus 0.923.
 
 Intervals (90% split-conformal, fixed width, all held-out rows): coverage 0.886 to 0.906 for N, N2, NH, NH2 and H; **NH3 misses at 0.833**. Widths are 1.5 to 3.1 eV, so they are wide and non-adaptive.
 
@@ -50,7 +51,7 @@ It does not cover raw OC20 extraction, the audit, the structure pass or the tabl
 
 ## Legacy Stage 1 (N*-only model, kept for provenance)
 
-Everything from here to the end of this file, except Licence, References and Author, documents the legacy 16-feature N* workflow under `intermediates/n_adsorption/`. It is not the v0.3 screening model described above.
+Everything from here to the end of this file, except Licence, References and Author, documents the legacy 16-feature N* workflow under `intermediates/n_adsorption/`. It is not the v0.3 screening model described above. Figures quoted in these legacy sections are historical and were not reproduced in v0.3.
 
 ## Stage 1 result (superseded for screening)
 
@@ -349,14 +350,6 @@ The model manifest should be retained with any model artifact distributed outsid
 The v0.3 screening contract is defined in `src/ammonia_ai/schema.py`: `SCREENING_FEATURES` has 64 element-free initial-frame features (`SCHEMA_VERSION = screening-v4-hb-unrelaxed-2026-11`). The legacy 16-feature N* model used final-frame descriptors that are unavailable for an unrelaxed candidate; the old `FEATURE_COLUMNS` list was removed deliberately (a test asserts it stays removed). The legacy scripts under `intermediates/n_adsorption/` carry their own feature lists and are kept for provenance only.
 
 ## Model diagnostics and prediction
-
-Validate a trained model against its model-ready dataset:
-
-```bash
-python intermediates/n_adsorption/scripts/diagnostic.py \
-  --model results/n_adsorption/gbr_ammonia_ai_final.joblib \
-  --dataset results/n_adsorption/is2re_final_dataset.csv
-```
 
 Predict a representative candidate using the built-in catalogue:
 

@@ -71,12 +71,12 @@ val_oos_bulk (bulks not in training) is not worse than val_is, but CIs are wide 
 NH2 does not appear in the official train split.
 
 ## 6. Unseen elements (true leave-element-out, 54 elements)
-Mean over elements, all rows: model 0.594 [0.552, 0.647] versus floor 0.923; class 0: 0.454 versus 0.819.
+Mean over elements, clean rows (anomalous rows are never in the test set, so this is optimistic against a deployed mixture): model 0.594 [0.552, 0.647] versus floor 0.923; class 0: 0.454 versus 0.819.
 Control (five adsorbates, no H): 0.636 versus 1.041. The two are not directly comparable: the H rows
 change each element's test set and floor.
-Elements where the model does **not** beat the floor (all rows): Sr (0.721 vs 0.680), Na (0.977 vs 0.929).
+Elements where the model does **not** beat the floor (clean rows): Sr (0.721 vs 0.680), Na (0.977 vs 0.929).
 Weak within-N ranking (Spearman on N*): C 0.291, Cl 0.312, N 0.349, Sr 0.400, Na 0.423, H 0.477.
-Elements with no class-0 rows (S, Si, Se, Ge, P, As, Te, Sb, N, Cl, H, C) are only evaluated on anomalous-inclusive rows.
+Elements with no class-0 rows (S, Si, Se, Ge, P, As, Te, Sb, N, Cl, H, C) have no clean class-0 rows, so they appear only in the all-class figure.
 
 Against baseline B (`results/v03/baselines_loeo.json`, same rows, 54 elements): B 0.819 [0.754, 0.895], model 0.594 [0.551, 0.646], paired D - B -0.225 [-0.273, -0.184]; the model beats B on 53 of 54 elements (the exception is Sr: B 0.685 vs model 0.721 eV). Class 0: D - B -0.275 [-0.358, -0.201] over 42 elements. CIs bootstrap over elements; test sets overlap. B is a 3-feature baseline; no stronger one was run.
 

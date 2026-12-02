@@ -50,7 +50,7 @@ jobs:
           from ammonia_ai import SCHEMA_VERSION, TARGET_COLUMN
           from ammonia_ai import schema as S
 
-          assert SCHEMA_VERSION.startswith("screening-v3-")
+          assert SCHEMA_VERSION.startswith("screening-v4-")
           assert len(S.SCREENING_FEATURES) == 64
           assert TARGET_COLUMN == "adsorption_energy_eV"
           print("Canonical imports: OK")
