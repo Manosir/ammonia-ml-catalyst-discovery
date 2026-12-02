@@ -107,7 +107,7 @@ Deployed intervals are per-adsorbate split-conformal, fixed width (pred +/- q), 
 measured with the deployed code (`results/v03/interval_coverage.json`, `.log`; protocol rule 4: pass if
 0.88 to 0.92 per adsorbate, all held-out rows).
 
-Source: `results/v03/interval_coverage.log` (script commit cac61f6; group-bootstrap 95% CI).
+Source: `results/v03/interval_coverage.log` (script commit fee80d2; group-bootstrap 95% CI).
 
 | adsorbate | all rows (primary) | verdict | clean rows | mean width (eV) |
 |---|---|---|---|---|
